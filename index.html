@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruddy's Mowing | Local Lawn Care &amp; Mowing Specialists</title>
+  <meta name="description" content="Professional, reliable lawn mowing for homes and businesses. Meticulous edging, expert trimming, on-time every time. Call Tom on 0461 346 989.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:        #101e0d;
+      --bg2:       #14240f;
+      --bg3:       #0c180a;
+      --text:      #f0ece2;
+      --muted:     #b8d9ac;
+      --green:     #1c520c;
+      --green-mid: #2a7a15;
+      --lime:      #d4f76a;
+      --accent:    #eaff88;
+      --border:    rgba(255,255,255,0.14);
+      --border-g:  rgba(212,247,106,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+
+    /* grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      opacity: 0.032;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* ---- UTILITIES ---- */
+    .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lime);
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .section-title em { font-style: italic; color: var(--lime); }
+
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 3.5rem; }
+    .section-sub {
+      font-size: 0.98rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.75;
+      margin-top: 1rem;
+    }
+
+    /* scroll reveal */
+    .r {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .r.on { opacity: 1; transform: translateY(0); }
+    .r.d1 { transition-delay: 0.1s; }
+    .r.d2 { transition-delay: 0.2s; }
+    .r.d3 { transition-delay: 0.3s; }
+    .r.d4 { transition-delay: 0.4s; }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      padding: 1.1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(12,24,10,0.88);
+      backdrop-filter: blur(14px);
+      border-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo .dot { color: var(--lime); }
+
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--lime); }
+
+    .nav-cta {
+      background: var(--lime);
+      color: var(--bg);
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-burger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    /* dark text/icons over the white hero, until the dark blurred bar appears */
+    nav:not(.scrolled) .nav-logo { color: #1a1a1a; }
+    nav:not(.scrolled) .nav-links a { color: rgba(16,30,13,0.6); }
+    nav:not(.scrolled) .nav-links a:hover { color: var(--green-mid); }
+    nav:not(.scrolled) .nav-burger span { background: #1a1a1a; }
+
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg3);
+      z-index: 490;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .nav-drawer.open { display: flex; }
+    .nav-drawer a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .nav-drawer a:hover { color: var(--lime); }
+    .drawer-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      min-height: 94vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 7rem 3rem 4.5rem;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .hero-content, .hero-visual-col { position: relative; z-index: 2; }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(42,122,21,0.08);
+      border: 1px solid rgba(42,122,21,0.3);
+      border-radius: 100px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: fade-up 0.7s 0.2s ease forwards;
+    }
+    .hero-pill span { width: 6px; height: 6px; background: var(--lime); border-radius: 50%; }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 9.5vw, 8.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.015em;
+      color: #1a1a1a;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .line { display: block; overflow: hidden; }
+    .hero-title .line span {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      animation: line-in 1s ease forwards;
+    }
+    .hero-title .line:nth-child(1) span { animation-delay: 0.35s; }
+    .hero-title .line:nth-child(2) span { animation-delay: 0.5s; }
+    .hero-title .accent { color: var(--green-mid); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(16,30,13,0.62);
+      max-width: 460px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fade-up 0.8s 0.9s ease forwards;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fade-up 0.8s 1.1s ease forwards;
+    }
+
+    @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes line-in { to { transform: translateY(0); opacity: 1; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: var(--lime);
+      color: var(--bg);
+      padding: 1rem 2rem;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 14px 36px rgba(212,247,106,0.18); }
+    .btn-ghost {
+      color: #16261a;
+      padding: 1rem 0;
+      opacity: 0.75;
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 0.9rem;
+    }
+    .btn-ghost:hover { opacity: 1; color: var(--green-mid); }
+
+
+    /* hero visual */
+    .hero-visual-col { display: flex; align-items: center; justify-content: center; }
+    .hero-logo-video {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      transform: translateX(-8%);
+      opacity: 0;
+      animation: fade-up 0.9s 0.5s ease forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem; right: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      z-index: 2;
+      animation: fade-up 0.8s 1.5s ease forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(16,30,13,0.35);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--green-mid), transparent);
+      animation: line-grow 2s 1.8s ease-in-out infinite;
+    }
+    @keyframes line-grow {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      40%  { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ---- TICKER ---- */
+    .ticker { background: var(--green); padding: 0.7rem 0; overflow: hidden; white-space: nowrap; }
+    .ticker-track { display: inline-flex; animation: tick 32s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+    .tick-item {
+      display: inline-flex; align-items: center; gap: 1rem;
+      padding: 0 2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.82);
+    }
+    .tick-dot { width: 4px; height: 4px; background: var(--lime); border-radius: 50%; flex-shrink: 0; }
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ---- SECTIONS ---- */
+    section { padding: 7rem 2.5rem; }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+    .bg2 { background: var(--bg2); }
+    .bg3 { background: var(--bg3); }
+
+    /* ---- SERVICES ---- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .svc {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.2rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .svc::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--lime);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .svc:hover { border-color: var(--border-g); transform: translateY(-4px); }
+    .svc:hover::after { transform: scaleX(1); }
+
+    .svc-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      opacity: 0.45;
+      margin-bottom: 1.2rem;
+    }
+    .svc-icon {
+      width: 2.8rem; height: 2.8rem;
+      border-radius: 10px;
+      background: rgba(212,247,106,0.08);
+      color: var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .svc-icon svg { width: 1.5rem; height: 1.5rem; }
+    .svc-name { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.15rem; color: var(--text); margin-bottom: 0.6rem; line-height: 1.2; }
+    .svc-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+    /* ---- ABOUT ---- */
+    .about-inner { max-width: 760px; margin: 0 auto; }
+    .about-text p { color: var(--muted); font-weight: 300; font-size: 0.96rem; line-height: 1.8; margin-bottom: 1.1rem; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    .pullquote {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.2rem;
+      color: var(--lime);
+      line-height: 1.45;
+      border-left: 2px solid var(--lime);
+      padding-left: 1.2rem;
+      margin: 2rem 0 1.8rem;
+    }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .about-tag {
+      border: 1px solid var(--border-g);
+      color: var(--muted);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ---- HOW IT WORKS ---- */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.2rem 1.8rem;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--bg);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 1.4rem;
+    }
+    .step h4 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.05rem; color: var(--text); margin-bottom: 0.5rem; }
+    .step p { font-size: 0.85rem; line-height: 1.65; color: var(--muted); font-weight: 300; }
+
+    /* ---- WHY US ---- */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .feat {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem 1.75rem;
+      transition: border-color 0.25s;
+    }
+    .feat:hover { border-color: var(--border-g); }
+    .feat-check {
+      flex-shrink: 0;
+      width: 2.2rem; height: 2.2rem;
+      background: rgba(212,247,106,0.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--lime);
+    }
+    .feat-body h4 { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; font-family: 'Fraunces', serif; }
+    .feat-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+    /* ---- GALLERY (placeholder) ---- */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .gp {
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      border: 1px dashed var(--border-g);
+      background: linear-gradient(135deg, var(--bg2), var(--green));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.6rem;
+      color: var(--muted);
+    }
+    .gp svg { width: 28px; height: 28px; color: var(--lime); opacity: 0.55; }
+    .gp span { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* ---- PLANS ---- */
+    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .plan {
+      border: 1px solid var(--border);
+      padding: 2.5rem 2.25rem;
+      position: relative;
+      background: var(--bg);
+      border-radius: 16px;
+      transition: all 0.3s;
+    }
+    .plan:hover { border-color: var(--border-g); transform: translateY(-5px); }
+    .plan.pop { border-color: var(--lime); background: rgba(212,247,106,0.04); }
+    .plan-badge {
+      position: absolute; top: -0.8rem; left: 50%; transform: translateX(-50%);
+      background: var(--lime); color: var(--bg);
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.35rem 1.1rem; border-radius: 100px; white-space: nowrap;
+    }
+    .plan-name { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; }
+    .plan-freq { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); margin-bottom: 1.4rem; }
+    .plan-desc {
+      font-size: 0.86rem; color: var(--muted); line-height: 1.65; font-weight: 300;
+      padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem;
+    }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .plan-list li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.86rem; color: var(--muted); font-weight: 300; }
+    .plan-list li::before { content: '✓'; color: var(--lime); font-weight: 800; font-size: 0.78rem; flex-shrink: 0; }
+    .plan-btn {
+      display: block; text-align: center; margin-top: 2rem; padding: 0.9rem;
+      font-weight: 600; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none;
+      border: 1px solid var(--border-g); color: var(--text); border-radius: 100px; transition: all 0.2s;
+    }
+    .plan-btn:hover, .plan.pop .plan-btn { background: var(--lime); color: var(--bg); border-color: var(--lime); }
+
+    /* ---- TRUST STRIP ---- */
+    .trust-strip { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--text);
+    }
+    .trust-pill svg { width: 1.1rem; height: 1.1rem; color: var(--lime); flex-shrink: 0; }
+
+    /* ---- CONTACT ---- */
+    .contact-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .c-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+    .c-card {
+      display: flex; align-items: center; gap: 1.2rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      text-align: left;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .c-card:hover { border-color: var(--border-g); transform: translateY(-3px); }
+    .c-icon {
+      width: 3rem; height: 3rem;
+      border-radius: 10px;
+      background: rgba(212,247,106,0.08);
+      color: var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .c-lbl { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.2rem; }
+    .c-val { font-size: 1.05rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 0.15rem; }
+    .c-note { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+
+    /* ---- FOOTER ---- */
+    footer { background: var(--bg3); border-top: 1px solid var(--border); padding: 4.5rem 2.5rem 2rem; }
+    .footer-grid {
+      max-width: 1280px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .f-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em; color: var(--text); margin-bottom: 1rem; }
+    .f-logo .dot { color: var(--lime); }
+    .footer-grid p { font-size: 0.85rem; line-height: 1.7; color: var(--muted); font-weight: 300; max-width: 280px; }
+    .f-col h5 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); margin-bottom: 1.1rem; }
+    .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .f-col a { color: var(--muted); text-decoration: none; font-size: 0.86rem; transition: color 0.2s; }
+    .f-col a:hover { color: var(--lime); }
+    .f-newsletter { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+    .f-newsletter input {
+      flex: 1; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--text); padding: 0.75rem 1rem; border-radius: 100px; font-size: 0.82rem; outline: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .f-newsletter input::placeholder { color: var(--muted); opacity: 0.6; }
+    .f-newsletter button {
+      background: var(--lime); color: var(--bg); border: none; border-radius: 100px;
+      padding: 0.75rem 1.4rem; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: background 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .f-newsletter button:hover { background: var(--accent); }
+    .footer-bottom {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 1.75rem;
+      font-size: 0.78rem; color: var(--muted);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .f-badges { display: flex; gap: 0.6rem; }
+    .badge {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--lime); border: 1px solid var(--border-g); padding: 0.3rem 0.8rem; border-radius: 100px;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 960px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-burger { display: flex; }
+
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; min-height: auto; }
+      .hero-visual-col { order: -1; margin-bottom: 1rem; }
+      .hero-logo-video { max-width: 320px; }
+      .hero-scroll { display: none; }
+
+      .services-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .plans-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .c-cards { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+
+      section { padding: 5rem 1.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: clamp(3.4rem, 15vw, 5.5rem); }
+      .services-grid, .steps-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo" aria-label="Ruddy's Mowing">Ruddy's<span class="dot">.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+  <button class="nav-burger" id="burger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose">&times;</button>
+  <a href="#services" class="drawer-link">Services</a>
+  <a href="#about" class="drawer-link">About</a>
+  <a href="#how" class="drawer-link">How It Works</a>
+  <a href="#plans" class="drawer-link">Plans</a>
+  <a href="#contact" class="drawer-link">Get a Quote &rarr;</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-pill">
+      <span></span>
+      Local &amp; Reliable
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line"><span>Your Lawn.</span></span>
+      <span class="line"><span class="accent">Transformed.</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      Professional, reliable lawn mowing for homes and businesses. Meticulous edging, expert trimming, on-time every time.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Get a Free Quote &nbsp;&rarr;</a>
+      <a href="tel:0461346989" class="btn btn-ghost">Call Tom: 0461 346 989</a>
+    </div>
+
+  </div>
+
+  <div class="hero-visual-col">
+    <video class="hero-logo-video" autoplay muted playsinline>
+      <source src="ruddy ani logo.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-item"><span class="tick-dot"></span>Precision Mowing</span>
+    <span class="tick-item"><span class="tick-dot"></span>Crisp Edging</span>
+    <span class="tick-item"><span class="tick-dot"></span>Line Trimming</span>
+    <span class="tick-item"><span class="tick-dot"></span>Debris Cleanup</span>
+    <span class="tick-item"><span class="tick-dot"></span>Bi-Weekly Plans</span>
+    <span class="tick-item"><span class="tick-dot"></span>Weekly Plans</span>
+    <span class="tick-item"><span class="tick-dot"></span>One-Off Tidy-Ups</span>
+    <span class="tick-item"><span class="tick-dot"></span>Eco-Friendly Practices</span>
+    <span class="tick-item"><span class="tick-dot"></span>Local &amp; Reliable</span>
+    <!-- duplicate for seamless loop -->
+    <span class="tick-item"><span class="tick-dot"></span>Precision Mowing</span>
+    <span class="tick-item"><span class="tick-dot"></span>Crisp Edging</span>
+    <span class="tick-item"><span class="tick-dot"></span>Line Trimming</span>
+    <span class="tick-item"><span class="tick-dot"></span>Debris Cleanup</span>
+    <span class="tick-item"><span class="tick-dot"></span>Bi-Weekly Plans</span>
+    <span class="tick-item"><span class="tick-dot"></span>Weekly Plans</span>
+    <span class="tick-item"><span class="tick-dot"></span>One-Off Tidy-Ups</span>
+    <span class="tick-item"><span class="tick-dot"></span>Eco-Friendly Practices</span>
+    <span class="tick-item"><span class="tick-dot"></span>Local &amp; Reliable</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="bg2" id="services">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="label r">What We Do</span>
+      <h2 class="section-title r d1">Every visit. <em>Every detail.</em></h2>
+      <p class="section-sub r d2">Four core services, delivered with the same care and attention every single time &mdash; for homes and businesses across the local area.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="svc r">
+        <div class="svc-num">01</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M6 40 L18 18 L30 30 L44 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="4" y="38" width="40" height="3.5" rx="1" fill="currentColor" opacity="0.25"/>
+          </svg>
+        </div>
+        <h3 class="svc-name">Precision Mowing</h3>
+        <p class="svc-desc">Even, consistent cuts that respect your lawn's natural growth patterns, leaving clean lines and a finish you'll be proud of.</p>
+      </div>
+
+      <div class="svc r d1">
+        <div class="svc-num">02</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M4 44 L44 44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10 44 L10 30 Q10 20 18 15 Q24 11 24 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M38 44 L38 30 Q38 20 30 15 Q24 11 24 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="svc-name">Crisp Edging</h3>
+        <p class="svc-desc">Sharp, defined edges along driveways, paths, and garden beds for that professionally manicured finish.</p>
+      </div>
+
+      <div class="svc r d2">
+        <div class="svc-num">03</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M24 4 L24 13 M24 35 L24 44 M4 24 L13 24 M35 24 L44 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10.3 10.3 L16.5 16.5 M31.5 31.5 L37.7 37.7 M10.3 37.7 L16.5 31.5 M31.5 16.5 L37.7 10.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="svc-name">Line Trimming</h3>
+        <p class="svc-desc">Getting to where mowers can't reach: fence lines, trees, steps, and obstacles all get a clean, neat finish.</p>
+      </div>
+
+      <div class="svc r d3">
+        <div class="svc-num">04</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M12 38 L8 44 L40 44 L36 38 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M12 38 L16 22 L24 30 L32 14 L36 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 30 L20 12 M24 30 L28 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="svc-name">Debris Cleanup</h3>
+        <p class="svc-desc">We don't leave a mess. Clippings, leaves, and debris are cleared away, so your lawn looks immaculate when we leave.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <span class="label r">The Story</span>
+      <h2 class="section-title r d1">Built on reliability<br><em>&amp; real care.</em></h2>
+
+      <div class="pullquote r d2">
+        "Reliable, on-time lawn care with an eye for the details that make the difference."
+      </div>
+
+      <p class="r d2">
+        Hi, I'm <strong>Tom</strong> &mdash; the person behind Ruddy's Mowing. What started as mowing for a handful of local homes has grown into a small business built around one simple idea: do the job properly, every time.
+      </p>
+      <p class="r d3">
+        No missed appointments, no rushed jobs, no surprise invoices. Just a sharp, healthy lawn and a tidy property &mdash; whether it's a regular weekly visit or a one-off tidy-up before a big event.
+      </p>
+      <p class="r d3">
+        I take the same care with a quick edge-trim as I do with a full property mow. If it's outside and it needs mowing, edging or tidying up, get in touch and I'll have a look.
+      </p>
+
+      <div class="about-tags r">
+        <span class="about-tag">Licensed Operator</span>
+        <span class="about-tag">Eco-Friendly Practices</span>
+      </div>
+
+      <a href="#contact" class="btn btn-primary r" style="margin-top: 2rem;">Get a Free Quote &nbsp;&rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="bg2" id="how">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="label r">How It Works</span>
+      <h2 class="section-title r d1">Getting started is <em>simple.</em></h2>
+      <p class="section-sub r d2">From first contact to a freshly cut lawn, here's what to expect when you reach out to Ruddy's.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step r">
+        <div class="step-num">1</div>
+        <h4>Call or email Tom</h4>
+        <p>Reach out by phone or email with a few details about your property &mdash; no pressure, no obligation.</p>
+      </div>
+      <div class="step r d1">
+        <div class="step-num">2</div>
+        <h4>We schedule your visit</h4>
+        <p>Pick a one-off tidy-up or a recurring plan that suits your lawn and your lifestyle.</p>
+      </div>
+      <div class="step r d2">
+        <div class="step-num">3</div>
+        <h4>We mow, edge &amp; tidy</h4>
+        <p>Our team arrives on time and gets to work: precision mowing, crisp edging, full cleanup.</p>
+      </div>
+      <div class="step r d3">
+        <div class="step-num">4</div>
+        <h4>You sit back and enjoy</h4>
+        <p>No mess left behind. Just a sharp, healthy lawn you'll be proud to come home to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="label r">Why Choose Us</span>
+      <h2 class="section-title r d1">The difference is in the details, <em>and we sweat every one.</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="feat r">
+        <div class="feat-check">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="feat-body">
+          <h4>Always On Time</h4>
+          <p>Scheduled visits you can rely on: no calling around, no no-shows, no excuses.</p>
+        </div>
+      </div>
+      <div class="feat r d1">
+        <div class="feat-check">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="feat-body">
+          <h4>Careful With Your Property</h4>
+          <p>Gates closed, pets considered, and clippings cleared away &mdash; every visit, every time.</p>
+        </div>
+      </div>
+      <div class="feat r d2">
+        <div class="feat-check">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="feat-body">
+          <h4>Transparent Pricing</h4>
+          <p>Clear, honest quotes up front. No hidden fees, no surprise invoices, ever.</p>
+        </div>
+      </div>
+      <div class="feat r d3">
+        <div class="feat-check">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="feat-body">
+          <h4>Satisfaction Guaranteed</h4>
+          <p>Not happy with the cut? We'll return to perfect it &mdash; no arguments, no charge.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY (placeholder - replace .gp tiles with <img> elements once job photos are available) -->
+<section class="bg2" id="gallery">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="label r">Our Work</span>
+      <h2 class="section-title r d1">Recent jobs, <em>coming soon.</em></h2>
+      <p class="section-sub r d2">We're building our photo gallery &mdash; check back soon to see recent mowing, edging and tidy-up jobs from around the local area.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gp r"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>
+      <div class="gp r d1"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>
+      <div class="gp r d2"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>
+      <div class="gp r d3"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>
+      <div class="gp r"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>
+      <div class="gp r d1"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>
+      <div class="gp r d2"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>
+      <div class="gp r d3"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photo coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="label r">Service Plans</span>
+      <h2 class="section-title r d1">Pick the plan that <em>fits your life.</em></h2>
+      <p class="section-sub r d2">Whether it's a one-off tidy or ongoing care, there's a Ruddy's plan for every lawn.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan r">
+        <div class="plan-name">One-Time</div>
+        <div class="plan-freq">Single Visit</div>
+        <p class="plan-desc">Need a one-off tidy before an event, a sale, or just a seasonal reset? We've got you.</p>
+        <ul class="plan-list">
+          <li>Full mow &amp; edge</li>
+          <li>Line trimming</li>
+          <li>Debris cleanup</li>
+          <li>No commitment needed</li>
+        </ul>
+        <a href="#contact" class="plan-btn">Contact Tom</a>
+      </div>
+      <div class="plan pop r d1">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Bi-Weekly</div>
+        <div class="plan-freq">Every 2 Weeks</div>
+        <p class="plan-desc">The sweet spot for most lawns &mdash; keeping things pristine without over-scheduling.</p>
+        <ul class="plan-list">
+          <li>Full mow &amp; edge</li>
+          <li>Line trimming</li>
+          <li>Debris cleanup</li>
+          <li>Priority scheduling</li>
+          <li>Lawn health check-ins</li>
+        </ul>
+        <a href="#contact" class="plan-btn">Contact Tom</a>
+      </div>
+      <div class="plan r d2">
+        <div class="plan-name">Weekly</div>
+        <div class="plan-freq">Every Week</div>
+        <p class="plan-desc">For properties that demand the best &mdash; always immaculate, always ready to impress.</p>
+        <ul class="plan-list">
+          <li>Full mow &amp; edge</li>
+          <li>Line trimming</li>
+          <li>Debris cleanup</li>
+          <li>Priority scheduling</li>
+          <li>Lawn health check-ins</li>
+          <li>Commercial &amp; large properties</li>
+        </ul>
+        <a href="#contact" class="plan-btn">Contact Tom</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="bg2">
+  <div class="section-inner">
+    <div class="trust-strip">
+      <span class="trust-pill r">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
+        Licensed Local Landscapers
+      </span>
+      <span class="trust-pill r d1">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c4-3 7-6.5 7-10.5A7 7 0 0 0 5 10.5C5 14.5 8 18 12 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+        Eco-Friendly Practices
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <span class="label r">Get in Touch</span>
+      <h2 class="section-title r d1">Ready for a <em>perfect lawn?</em></h2>
+      <p class="section-sub r d2">Call or email Tom directly to get started. No forms, no fuss.</p>
+
+      <div class="c-cards">
+        <a href="tel:0461346989" class="c-card r d2">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+              <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="c-lbl">Phone &amp; SMS</span>
+            <span class="c-val">0461 346 989</span>
+            <span class="c-note">Speak to Tom directly</span>
+          </div>
+        </a>
+        <a href="mailto:hello@ruddysmowing.com.au" class="c-card r d3">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+              <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M2 7l10 7 10-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="c-lbl">Email</span>
+            <span class="c-val">hello@ruddysmowing.com.au</span>
+            <span class="c-note">We'll get back to you same day</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">Ruddy's<span class="dot">.</span></div>
+      <p>Professional, reliable lawn mowing for homes and businesses across the local area. Meticulous edging, expert trimming, on-time every time.</p>
+      <div class="f-newsletter">
+        <input type="email" placeholder="Your email address">
+        <button type="button" id="newsletterBtn">Sign Up</button>
+      </div>
+    </div>
+    <div class="f-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">The Story</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Precision Mowing</a></li>
+        <li><a href="#services">Crisp Edging</a></li>
+        <li><a href="#services">Line Trimming</a></li>
+        <li><a href="#services">Debris Cleanup</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:0461346989">Tom: 0461 346 989</a></li>
+        <li><a href="mailto:hello@ruddysmowing.com.au">hello@ruddysmowing.com.au</a></li>
+        <li><a href="#plans">View service plans</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year"></span> Ruddy's Mowing &middot; Tom: 0461 346 989 &middot; Licensed</span>
+    <div class="f-badges">
+      <span class="badge">Licensed</span>
+      <span class="badge">Eco</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* nav scroll state */
+  const nav = document.getElementById('nav');
+  function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 60); }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* mobile drawer */
+  const drawer = document.getElementById('drawer');
+  const burger = document.getElementById('burger');
+  const dClose = document.getElementById('drawerClose');
+  burger.addEventListener('click', () => drawer.classList.add('open'));
+  dClose.addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.querySelectorAll('.drawer-link').forEach(a => {
+    a.addEventListener('click', () => drawer.classList.remove('open'));
+  });
+
+  /* scroll reveal */
+  const rEls = document.querySelectorAll('.r');
+  const rObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('on');
+        rObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+  rEls.forEach(el => rObs.observe(el));
+
+  /* footer newsletter (placeholder) */
+  document.getElementById('newsletterBtn').addEventListener('click', function () {
+    const input = this.previousElementSibling;
+    if (!input.value) return;
+    this.textContent = 'Subscribed ✓';
+    setTimeout(() => { this.textContent = 'Sign Up'; input.value = ''; }, 3000);
+  });
+
+  /* footer year */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
